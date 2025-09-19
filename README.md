@@ -1,3 +1,110 @@
+# 🚀 MySQL com Docker Compose
+
+Este projeto configura um banco de dados MySQL utilizando Docker Compose, com variáveis de ambiente organizadas no arquivo `/api/.env`.
+
+---
+
+## 📁 Estrutura de Pastas
+
+/pedeja/
+│
+├── docker-compose.yml
+│
+├── webSite/
+├── prisma/
+│ │ └── schema.prisma
+├── api/
+
+---
+
+## ⚙️ Variáveis de Ambiente (`api/.env`)
+
+```env
+DB_HOST=localhost
+DB_USER=seuUser
+DB_PASSWORD=suaSenha
+DB_NAME=mydbcantinaetec
+
+DATABASE_URL="mysql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:3306/${DB_NAME}"
+```
+
+📦 Como subir o ambiente
+
+No terminal, execute:
+
+```
+docker-compose up -d
+```
+
+🧠 Prisma ORM
+📦 Instalar dependências
+```
+cd api
+npm install prisma --save-dev
+npm install @prisma/client
+```
+
+🛠 Criar o schema
+
+O arquivo api/prisma/schema.prisma contém o modelo das tabelas com base na estrutura SQL exportada do phpMyAdmin.
+
+🔄 Rodar a migração
+```
+npx prisma migrate dev --name init
+```
+
+🔍 Comandos úteis do Prisma
+
+Gerar client:
+```
+npx prisma generate
+```
+
+Visualizar banco de dados com Studio:
+```
+npx prisma studio
+```
+
+Resetar o banco (atenção: apaga dados):
+```
+npx prisma migrate reset
+```
+
+✅ Verificar se o container está rodando
+```
+docker ps
+```
+
+🛠 Acessar o MySQL via terminal
+```
+docker exec -it mysql_container mysql -u ${DB_USER} -p
+```
+
+🧹 Parar e remover containers
+```
+docker-compose down
+```
+
+ou para apagar tudo
+
+```
+docker-compose down -v --rmi all --remove-orphans
+```
+
+💾 Persistência de dados
+
+Os dados do MySQL são armazenados em um volume Docker chamado mysql_data, garantindo que não sejam perdidos ao reiniciar os containers.
+
+📌 Requisitos
+
+Node.js
+
+Docker
+
+Docker Compose
+
+Prisma CLI (npx prisma)
+
 📡 Rotas da API e suas funcionalidades
 Autenticação
 
