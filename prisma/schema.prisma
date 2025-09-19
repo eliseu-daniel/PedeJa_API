@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Cliente {
+  idCliente     Int            @id @default(autoincrement())
+  nomeCliente   String         @db.VarChar(50)
+  foneCliente   String         @db.VarChar(11)
+  emailCliente  String         @db.VarChar(100)
+  senhaCliente  String         @db.VarChar(255)
+
+  administrador Administrador[]
+  pedidos       Pedido[]
+}
+
+model Administrador {
+  idAdm     Int     @id @default(autoincrement())
+  nomeAdm   String  @db.VarChar(50)
+  senhaAdm  String  @db.VarChar(255)
+  emailAdm  String  @db.VarChar(100)
+  foneAdm   String? @db.VarChar(11)
+  idCliente Int
+
+  cliente Cliente @relation(fields: [idCliente], references: [idCliente])
+}
+
+model Pedido {
+  idPedido     Int           @id @default(autoincrement())
+  dataHora     DateTime
+  statusPedido String?       @db.VarChar(12)
+  idCliente    Int
+
+  cliente    Cliente    @relation(fields: [idCliente], references: [idCliente])
+  itens      ItemPedido[]
+}
+
+model ItemPedido {
+  idItem        Int     @id @default(autoincrement())
+  idPedido      Int
+  descricao     String? @db.VarChar(255)
+  quantidade    Int
+  precoUnitario Decimal @db.Decimal(10, 2)
+  nomeItem      String  @db.VarChar(50)
+  imagemProduto Bytes
+
+  pedido Pedido @relation(fields: [idPedido], references: [idPedido])
+}
+
+model Produto {
+  id              Int     @id @default(autoincrement())
+  nomeProduto     String  @db.VarChar(255)
+  descricaoProduto String  @db.VarChar(255)
+  precoProduto    Decimal @db.Decimal(10, 2)
+  qtdProduto      Int
+  imagemProduto   Bytes
+}
